@@ -1,7 +1,7 @@
 import numpy as np
 
 class DecisionTree:
-    def __init__(self, feature= None, threshold= None, left= None, right= None, value= None, max_depth= 5):
+    def __init__(self, feature= None, threshold= None, left= None, right= None, value= None, max_depth= 5, n_features= None):
         self.feature = feature
         self.threshold = threshold
         self.left = left
@@ -9,6 +9,7 @@ class DecisionTree:
         self.value = value
         self.max_depth = max_depth  
         self.root = None
+        self.n_features = n_features
 
     def gini(self, y):
         m = len(y)
@@ -31,9 +32,15 @@ class DecisionTree:
         best_threshold= None
         best_gini= float('inf')
 
-        n_feature = x.shape[1]
+        n_features = x.shape[1]
 
-        for feature in range(n_feature):
+        features = np.random.choice(
+            n_features,
+            self.n_features,
+            replace=False
+        ) if self.n_features else range(n_features)
+
+        for feature in features:
             values = np.unique(x[:, feature])
             thresholds = (values[:-1] + values[1:]) / 2
 
